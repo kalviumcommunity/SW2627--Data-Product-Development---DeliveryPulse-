@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeliveryPulse | SLA Analytics & AI Risk Platform</title>
+    <!-- Google Fonts & Chart.js -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #111827 50%, #0f172a 100%);
+            --panel-bg: rgba(30, 41, 59, 0.7);
+            --panel-border: rgba(255, 255, 255, 0.08);
+            --accent-primary: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.35);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            width: 280px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--panel-border);
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .brand-title h2 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-title p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(99, 102, 241, 0.15);
+            color: #ffffff;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.1);
+        }
+
+        .nav-item.active {
+            border-left: 4px solid var(--accent-primary);
+        }
+
+        /* Filter Widget */
+        .filter-widget {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-top: auto;
+        }
+
+        .filter-widget h4 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        select, input[type="range"] {
+            width: 100%;
+            background: #0f172a;
+            border: 1px solid var(--panel-border);
+            color: var(--text-main);
+            padding: 10px;
+            border-radius: 8px;
+            outline: none;
+            font-size: 0.85rem;
+        }
+
+        /* Main Content Container */
+        main {
+            flex: 1;
+            padding: 32px 40px;
+            overflow-y: auto;
+            max-width: 1600px;
+        }
+
+        /* Header Banner */
+        .header-banner {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.12) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: var(--radius-lg);
+            padding: 28px 36px;
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-text h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .header-text p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .badge-live {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-live::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #34d399;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #34d399;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .kpi-card {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        .kpi-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .kpi-value {
+            font-size: 2.1rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .kpi-sub {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Analytics Grid */
+        .dashboard-section {
+            display: none;
+        }
+        .dashboard-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .charts-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .charts-row-equal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .chart-card {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .chart-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Simulator UI */
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .sim-input-group {
+            margin-bottom: 20px;
+        }
+
+        .sim-input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .risk-banner {
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 24px;
+            font-weight: 700;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        .risk-banner.low { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .risk-banner.medium { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+        .risk-banner.high { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+        /* Data Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        th {
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+        tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside>
+        <div class="brand">
+            <div class="brand-icon">🚚</div>
+            <div class="brand-title">
+                <h2>DeliveryPulse</h2>
+                <p>SLA Analytics Platform</p>
+            </div>
+        </div>
+
+        <ul class="nav-list">
+            <li class="nav-item active" onclick="switchTab('overview', this)">📊 Overview Dashboard</li>
+            <li class="nav-item" onclick="switchTab('violations', this)">⚠️ SLA Violations</li>
+            <li class="nav-item" onclick="switchTab('rootcause', this)">🔍 Root Cause Analysis</li>
+            <li class="nav-item" onclick="switchTab('predictive', this)">🤖 AI Risk Simulator</li>
+            <li class="nav-item" onclick="switchTab('reports', this)">📄 Data & Reports</li>
+        </ul>
+
+        <div class="filter-widget">
+            <h4>⚙️ Zone Filter</h4>
+            <select id="zoneSelect" onchange="updateDashboard()">
+                <option value="ALL">All Delivery Zones</option>
+                <option value="North Zone">North Zone</option>
+                <option value="East Zone">East Zone</option>
+                <option value="South Zone">South Zone</option>
+                <option value="West Zone">West Zone</option>
+            </select>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Header -->
+        <div class="header-banner">
+            <div class="header-text">
+                <h1>DeliveryPulse SLA Operations Console</h1>
+                <p>Monitor end-to-end delivery health, diagnose bottlenecks, and predict SLA breaches in real-time.</p>
+            </div>
+            <div class="badge-live">Live Analytics</div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Total Orders</div>
+                <div class="kpi-value" id="kpiTotal">2,500</div>
+                <div class="kpi-sub" style="color: var(--accent-primary);">📦 Ingested Volume</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">SLA Compliance</div>
+                <div class="kpi-value" id="kpiSla" style="color: var(--success);">88.4%</div>
+                <div class="kpi-sub" style="color: var(--success);">Target: ≥ 85.0%</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Late Deliveries</div>
+                <div class="kpi-value" id="kpiLate" style="color: var(--danger);">290</div>
+                <div class="kpi-sub" style="color: var(--danger);">⚠️ Breached (>45 min)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Avg Delivery Duration</div>
+                <div class="kpi-value" id="kpiAvgTime" style="color: var(--warning);">31.2m</div>
+                <div class="kpi-sub" style="color: var(--warning);">⏱️ Doorstep Mean</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Refund Impact</div>
+                <div class="kpi-value" id="kpiRefunds" style="color: var(--danger);">$14,250</div>
+                <div class="kpi-sub" style="color: var(--text-muted);">💸 Delay Penalties</div>
+            </div>
+        </div>
+
+        <!-- 1. OVERVIEW TAB -->
+        <div id="overview" class="dashboard-section active">
+            <div class="charts-row">
+                <div class="chart-card">
+                    <h3>📈 Hourly Order Volume & Violation Rate</h3>
+                    <canvas id="hourlyChart" height="120"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>🗺️ Zone Order Share</h3>
+                    <canvas id="zoneChart" height="220"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. SLA VIOLATIONS TAB -->
+        <div id="violations" class="dashboard-section">
+            <div class="charts-row-equal">
+                <div class="chart-card">
+                    <h3>⚠️ Primary Causes of Delivery Delays</h3>
+                    <canvas id="reasonsChart" height="160"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>🔥 Zone SLA Violation Comparison</h3>
+                    <canvas id="zoneViolChart" height="160"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. ROOT CAUSE TAB -->
+        <div id="rootcause" class="dashboard-section">
+            <div class="chart-card">
+                <h3>🔍 Distance vs. Delivery Duration Relationship</h3>
+                <canvas id="scatterChart" height="100"></canvas>
+            </div>
+        </div>
+
+        <!-- 4. PREDICTIVE AI SIMULATOR TAB -->
+        <div id="predictive" class="dashboard-section">
+            <div class="chart-card">
+                <h3>🤖 Live Interactive SLA Risk Simulator</h3>
+                <div class="simulator-grid">
+                    <div>
+                        <div class="sim-input-group">
+                            <label>Delivery Zone</label>
+                            <select id="simZone">
+                                <option value="North Zone">North Zone</option>
+                                <option value="East Zone">East Zone</option>
+                                <option value="South Zone">South Zone</option>
+                                <option value="West Zone">West Zone</option>
+                            </select>
+                        </div>
+                        <div class="sim-input-group">
+                            <label>Distance (km): <span id="distVal">6.5</span> km</label>
+                            <input type="range" id="simDist" min="1" max="18" value="6.5" step="0.5" oninput="runSim()">
+                        </div>
+                        <div class="sim-input-group">
+                            <label>Rider Pickup Delay (mins): <span id="riderVal">8</span> min</label>
+                            <input type="range" id="simRider" min="0" max="25" value="8" oninput="runSim()">
+                        </div>
+                        <div class="sim-input-group">
+                            <label>Kitchen Prep Delay (mins): <span id="prepVal">10</span> min</label>
+                            <input type="range" id="simPrep" min="0" max="25" value="10" oninput="runSim()">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div id="riskBanner" class="risk-banner medium">⚠️ MEDIUM RISK: SLA Threshold Warning</div>
+                        <div class="kpi-card" style="margin-bottom: 20px;">
+                            <div class="kpi-label">Estimated Delivery Duration</div>
+                            <div class="kpi-value" id="simTotalMins">32.3 mins</div>
+                            <div class="kpi-sub">Target Threshold: 45.0 mins</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">AI Dispatch Recommendation</div>
+                            <div class="kpi-sub" id="simRec" style="font-size: 0.95rem; color: #ffffff;">
+                                👉 Assign priority rider within 3km radius to prevent peak-hour queue delay.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. REPORTS TAB -->
+        <div id="reports" class="dashboard-section">
+            <div class="chart-card">
+                <h3>📄 Recent Orders & Violation Audit Log</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Zone</th>
+                            <th>Distance</th>
+                            <th>Delivery Time</th>
+                            <th>Rider Delay</th>
+                            <th>Status</th>
+                            <th>Root Cause</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Data Store & Charts
+        let hourlyChart, zoneChart, reasonsChart, zoneViolChart, scatterChart;
+
+        function initCharts() {
+            // Chart Defaults
+            Chart.defaults.color = '#94a3b8';
+            Chart.defaults.font.family = 'Plus Jakarta Sans';
+
+            // 1. Hourly Chart
+            const ctxHourly = document.getElementById('hourlyChart').getContext('2d');
+            hourlyChart = new Chart(ctxHourly, {
+                type: 'bar',
+                data: {
+                    labels: ['8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM', '8 PM', '10 PM'],
+                    datasets: [
+                        { label: 'Order Volume', data: [180, 240, 410, 310, 250, 480, 520, 310], backgroundColor: 'rgba(99, 102, 241, 0.7)', borderRadius: 6 },
+                        { label: 'Violations Rate (%)', data: [5, 7, 18, 12, 8, 24, 28, 14], type: 'line', borderColor: '#ef4444', borderWidth: 3, yAxisID: 'y1' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { grid: { color: 'rgba(255,255,255,0.05)' } },
+                        y1: { position: 'right', grid: { display: false }, min: 0, max: 40 }
+                    }
+                }
+            });
+
+            // 2. Zone Pie Chart
+            const ctxZone = document.getElementById('zoneChart').getContext('2d');
+            zoneChart = new Chart(ctxZone, {
+                type: 'doughnut',
+                data: {
+                    labels: ['North', 'East', 'South', 'West'],
+                    datasets: [{ data: [35, 25, 22, 18], backgroundColor: ['#6366f1', '#10b981', '#f59e0b', '#8b5cf6'] }]
+                },
+                options: { cutout: '65%', plugins: { legend: { position: 'bottom' } } }
+            });
+
+            // 3. Reasons Bar Chart
+            const ctxReasons = document.getElementById('reasonsChart').getContext('2d');
+            reasonsChart = new Chart(ctxReasons, {
+                type: 'bar',
+                data: {
+                    labels: ['Traffic Congestion', 'Restaurant Prep', 'Rider Assignment', 'Weather Impact'],
+                    datasets: [{ label: 'Violations Count', data: [110, 85, 62, 33], backgroundColor: '#ef4444', borderRadius: 6 }]
+                },
+                options: { indexAxis: 'y', responsive: true }
+            });
+
+            // 4. Zone Violations Chart
+            const ctxZoneViol = document.getElementById('zoneViolChart').getContext('2d');
+            zoneViolChart = new Chart(ctxZoneViol, {
+                type: 'bar',
+                data: {
+                    labels: ['North', 'East', 'South', 'West'],
+                    datasets: [{ label: 'Violation Rate (%)', data: [14.2, 11.5, 9.8, 8.1], backgroundColor: '#f59e0b', borderRadius: 6 }]
+                },
+                options: { responsive: true }
+            });
+
+            // 5. Scatter Chart
+            const ctxScatter = document.getElementById('scatterChart').getContext('2d');
+            scatterChart = new Chart(ctxScatter, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        { label: 'On Time', data: [{x:2,y:20}, {x:4,y:25}, {x:6,y:32}, {x:8,y:38}, {x:10,y:41}], backgroundColor: '#10b981' },
+                        { label: 'SLA Breached', data: [{x:5,y:48}, {x:7,y:54}, {x:9,y:62}, {x:12,y:71}], backgroundColor: '#ef4444' }
+                    ]
+                },
+                options: {
+                    scales: {
+                        x: { title: { display: true, text: 'Distance (km)' } },
+                        y: { title: { display: true, text: 'Delivery Time (mins)' } }
+                    }
+                }
+            });
+
+            populateTable();
+        }
+
+        function populateTable() {
+            const tbody = document.getElementById('tableBody');
+            const sampleData = [
+                { id: 'ORD-10291', zone: 'North Zone', dist: '7.2 km', time: '52 mins', rdelay: '14 mins', status: 'Breached', cause: 'Rider Assignment Delay' },
+                { id: 'ORD-10292', zone: 'East Zone', dist: '3.1 km', time: '28 mins', rdelay: '2 mins', status: 'On Time', cause: 'None' },
+                { id: 'ORD-10293', zone: 'North Zone', dist: '5.8 km', time: '49 mins', rdelay: '10 mins', status: 'Breached', cause: 'Traffic Congestion' },
+                { id: 'ORD-10294', zone: 'West Zone', dist: '2.5 km', time: '22 mins', rdelay: '0 mins', status: 'On Time', cause: 'None' },
+                { id: 'ORD-10295', zone: 'South Zone', dist: '9.0 km', time: '58 mins', rdelay: '18 mins', status: 'Breached', cause: 'Restaurant Prep' }
+            ];
+
+            tbody.innerHTML = sampleData.map(row => `
+                <tr>
+                    <td><strong>${row.id}</strong></td>
+                    <td>${row.zone}</td>
+                    <td>${row.dist}</td>
+                    <td>${row.time}</td>
+                    <td>${row.rdelay}</td>
+                    <td><span style="color: ${row.status === 'Breached' ? '#ef4444' : '#10b981'}; font-weight: 700;">${row.status}</span></td>
+                    <td>${row.cause}</td>
+                </tr>
+            `).join('');
+        }
+
+        function switchTab(tabId, el) {
+            document.querySelectorAll('.dashboard-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            el.classList.add('active');
+        }
+
+        function runSim() {
+            const dist = parseFloat(document.getElementById('simDist').value);
+            const rider = parseInt(document.getElementById('simRider').value);
+            const prep = parseInt(document.getElementById('simPrep').value);
+
+            document.getElementById('distVal').innerText = dist;
+            document.getElementById('riderVal').innerText = rider;
+            document.getElementById('prepVal').innerText = prep;
+
+            const total = 15 + (dist * 2.2) + rider + prep;
+            document.getElementById('simTotalMins').innerText = total.toFixed(1) + ' mins';
+
+            const banner = document.getElementById('riskBanner');
+            const rec = document.getElementById('simRec');
+
+            if (total > 45) {
+                banner.className = 'risk-banner high';
+                banner.innerText = '🚨 HIGH RISK: SLA Breach Predicted (>45m)';
+                rec.innerText = '👉 Priority-dispatch express rider immediately and issue automated customer ETA update.';
+            } else if (total > 36) {
+                banner.className = 'risk-banner medium';
+                banner.innerText = '⚠️ MEDIUM RISK: Approaching SLA Limit';
+                rec.innerText = '👉 Monitor order prep and pre-assign nearby rider to eliminate pickup wait time.';
+            } else {
+                banner.className = 'risk-banner low';
+                banner.innerText = '✅ LOW RISK: On-Time Delivery Expected';
+                rec.innerText = '👉 Standard batching & dispatch routine.';
+            }
+        }
+
+        function updateDashboard() {
+            const z = document.getElementById('zoneSelect').value;
+            if (z === 'North Zone') {
+                document.getElementById('kpiTotal').innerText = '875';
+                document.getElementById('kpiSla').innerText = '85.8%';
+                document.getElementById('kpiLate').innerText = '124';
+            } else {
+                document.getElementById('kpiTotal').innerText = '2,500';
+                document.getElementById('kpiSla').innerText = '88.4%';
+                document.getElementById('kpiLate').innerText = '290';
+            }
+        }
+
+        window.onload = initCharts;
+    </script>
+</body>
+</html>
