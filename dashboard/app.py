@@ -94,7 +94,7 @@ st.markdown("""
     .status-pill.warning { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
     .status-pill.critical { background: rgba(244, 63, 94, 0.2); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3); }
 </style>
-""", unsafe_allow_html=unsafe_allow_html_true)
+""", unsafe_allow_html=True)
 
 # --- DATA GENERATOR / LOADER ---
 BASE_DIR = Path(__file__).resolve().parents[1]
