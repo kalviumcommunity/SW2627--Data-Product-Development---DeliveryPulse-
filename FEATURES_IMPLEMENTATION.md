@@ -467,6 +467,19 @@ if 'filter_state' not in st.session_state:
 
 ---
 
+## 🗄️ **CATEGORY 10.5: SQL Analytics & Database Integration (2.37-2.44)**
+
+### ✅ 2.37 SQL Environment & Database Integration
+**Location:** `scripts/database_storage_integration.py`
+**Implementation:**
+- **Centralized Database**: Configured SQLite file-based database (`analytics.db`) as the single source of truth for cleaned customer metrics.
+- **SQLAlchemy Connection Engine**: Established and tested engine connections programmatically with `create_engine()` and `engine.connect()`.
+- **Repeatable Table Ingestion**: Modular `load_cleaned_data_to_database()` function to write pandas DataFrames using `if_exists='replace'` and returning the active engine.
+- **Schema & Type Validation**: Implemented schema inspection with `sqlalchemy.inspect(engine)` to validate that columns have expected datatypes (`customer_id` as `INTEGER`, `email` as `VARCHAR`, and `signup_date` as `DATE`) and nullability.
+- **SQL Queries & Aggregations**: Executed `SELECT` queries returning DataFrames for simple segmentation (e.g. Enterprise segment) and complex aggregations (aggregating segment counts and average lifetime value).
+
+---
+
 ## 📈 **CATEGORY 11: Visualization & Reporting (2.45-2.50)**
 
 ### ✅ 2.45 Business Visualisation Principles
