@@ -1,14 +1,27 @@
+# Virtual Environments
 venv/
 .venv/
+env/
+ENV/
 
+# Environment Variables & Secrets
 .env
+*.env
 
+# Python Cache & Bytecode
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
 
+# Jupyter Notebook Checkpoints
 .ipynb_checkpoints/
 
+# Operating System & IDE Files
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
 
 output/*.csv
 !output/dtype_conversion_report.csv
@@ -57,3 +70,10 @@ build/
 dist/
 *.egg-info/
 analytics.db
+# Build & Package Output
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log

@@ -1,0 +1,29 @@
+{
+  "support_tickets <-> churn": {
+    "correlation": 0.53,
+    "possible_directions": [
+      "support_tickets \u2192 churn (customer gives up after contacting support)",
+      "churn \u2192 support_tickets (unhappy customers contact support before leaving)",
+      "customer_pain \u2192 both (underlying issue causes both)"
+    ],
+    "data_indicates": "Likely customer_pain is the confounder; tickets are symptom not cause",
+    "action": "Focus on reducing underlying pain/delays, not restricting support ticket submissions"
+  },
+  "engagement <-> transactions_per_month": {
+    "correlation": 0.98,
+    "possible_directions": [
+      "engagement \u2192 transactions_per_month (engaged users order more)",
+      "transactions_per_month \u2192 engagement (frequent transactions drive engagement score)"
+    ],
+    "data_indicates": "Collinear features representing the same underlying customer loyalty metric",
+    "action": "Select one feature for churn modeling to avoid multicollinearity"
+  },
+  "discount_depth_pct <-> margin_pct": {
+    "correlation": -0.96,
+    "possible_directions": [
+      "discount_depth_pct \u2192 margin_pct (higher discounts directly reduce profit margins)"
+    ],
+    "data_indicates": "Direct negative causal impact on unit economics",
+    "action": "Target discounts strategically to high churn-risk customers rather than blanket promotions"
+  }
+}
