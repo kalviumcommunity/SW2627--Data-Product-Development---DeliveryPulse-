@@ -1,0 +1,6 @@
+,transactions_per_month,support_tickets,delivery_delay_mins,discount_depth_pct,churn
+transactions_per_month,1.0,0.01,0.04,-0.03,-0.1
+support_tickets,0.01,1.0,0.75,-0.05,0.53
+delivery_delay_mins,0.04,0.75,1.0,-0.04,0.47
+discount_depth_pct,-0.03,-0.05,-0.04,1.0,0.02
+churn,-0.1,0.53,0.47,0.02,1.0
