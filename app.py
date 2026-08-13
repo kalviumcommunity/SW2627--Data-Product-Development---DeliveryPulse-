@@ -1,4 +1,6 @@
 import streamlit as st
+import pandas as pd
+import io
 
 
 def overview():
@@ -60,7 +62,79 @@ def data_explorer():
         st.date_input("Start date")
         st.date_input("End date")
     with right:
-        st.write("Data table placeholder")
+        st.write("Upload a CSV or JSON file to preview your dataset")
+
+    uploaded_file = st.file_uploader("Upload your dataset", type=["csv", "json"]) 
+
+    if uploaded_file is None:
+        st.info("Upload a CSV or JSON file to begin.")
+        return
+
+    # Load file with safe handling
+    try:
+        if uploaded_file.name.lower().endswith('.csv'):
+            # use text IO to support different encodings
+            uploaded_bytes = uploaded_file.read()
+            df = pd.read_csv(io.BytesIO(uploaded_bytes))
+        elif uploaded_file.name.lower().endswith('.json'):
+            uploaded_bytes = uploaded_file.read()
+            df = pd.read_json(io.BytesIO(uploaded_bytes))
+        else:
+            st.error("Unsupported file type. Please upload CSV or JSON.")
+            return
+
+        if df.shape[0] == 0 or df.shape[1] == 0:
+            st.warning("Uploaded file is empty.")
+            return
+
+    except Exception:
+        st.error("Could not read this file. Check the format and try again.")
+        return
+
+    # Persist in session for downstream use
+    st.session_state['uploaded_df'] = df
+
+    # Top-level dataset metrics
+    st.header("Dataset Preview")
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        st.metric("Rows", f"{len(df):,}")
+    with col2:
+        st.metric("Columns", str(len(df.columns)))
+    with col3:
+        null_pct = (df.isnull().sum().sum() / (df.shape[0] * df.shape[1]) * 100)
+        st.metric("Null %", f"{null_pct:.1f}%")
+
+    st.subheader("First 10 Rows")
+    st.dataframe(df.head(10), use_container_width=True)
+
+    st.subheader("Column Summary")
+    summary = pd.DataFrame({
+        "Column": df.columns,
+        "Type": df.dtypes.astype(str).values,
+        "Non-Null": df.notnull().sum().values,
+        "Null Count": df.isnull().sum().values,
+        "Null %": (df.isnull().sum() / len(df) * 100).round(1).values
+    })
+    st.dataframe(summary, use_container_width=True)
+
+    # Descriptive stats for numeric columns
+    st.subheader("Descriptive Statistics")
+    try:
+        desc = df.describe()
+        st.dataframe(desc, use_container_width=True)
+    except Exception:
+        st.info("No numeric columns available for descriptive statistics.")
+
+    # Quick exploration: simple chart for a selected numeric column
+    st.subheader("Quick Exploration")
+    numeric_cols = df.select_dtypes(include='number').columns.tolist()
+    if numeric_cols:
+        selected_col = st.selectbox("Select a column to visualise", numeric_cols, key='quick_col')
+        if selected_col:
+            st.bar_chart(df[selected_col].value_counts().head(20))
+    else:
+        st.info("No numeric columns available for quick charts.")
 
     st.divider()
 
