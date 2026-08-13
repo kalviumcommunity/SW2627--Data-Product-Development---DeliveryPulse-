@@ -1,0 +1,32 @@
+# DeliveryPulse Data Product - Complete Requirements
+# Implements: 2.11 Development Environment & Workspace Setup
+
+# Core Data Processing
+pandas>=2.0.0
+numpy>=1.23.0
+scipy>=1.10.0
+
+# Visualization & Dashboard
+streamlit==1.61.1
+plotly==6.9.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Statistical Analysis
+statsmodels>=0.14.0
+scikit-learn>=1.3.0
+
+# Database
+sqlite3  # Built-in with Python
+
+# Data Validation
+jsonschema>=4.17.0
+
+# File Handling
+openpyxl>=3.1.0  # Excel support
+xlsxwriter>=3.1.0
+
+# Email Reports (Optional)
+# Uncomment if using email functionality
+# python-dotenv>=1.0.0
+# secure-smtplib>=0.1.1

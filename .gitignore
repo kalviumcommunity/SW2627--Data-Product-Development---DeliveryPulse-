@@ -34,6 +34,12 @@ output/*.csv
 !output/distribution_segment_comparison.png
 !output/distribution_customer_spend.png
 !output/distribution_customer_segment_comparison.png
+!output/timeseries_daily_rolling.csv
+!output/timeseries_weekly_resampled.csv
+!output/timeseries_monthly_resampled.csv
+!output/timeseries_analysis_report.json
+!output/timeseries_raw_vs_rolling.png
+!output/timeseries_cumulative_revenue.png
 output/*.pdf
 
 build/

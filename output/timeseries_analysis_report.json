@@ -1,0 +1,36 @@
+{
+  "dataset_summary": {
+    "total_days_analyzed": 15,
+    "start_date": "2026-07-01 00:00:00",
+    "end_date": "2026-07-15 00:00:00",
+    "total_revenue": 657091.2,
+    "total_orders": 10000,
+    "mean_daily_revenue": 43806.08,
+    "median_daily_revenue": 46513.18,
+    "std_daily_revenue": 8394.75
+  },
+  "trend_analysis": {
+    "trend_status": "Downtrend - Declining",
+    "trend_difference": -102862.79,
+    "business_implication": "Revenue displays contraction compared to prior baseline. Investigation needed."
+  },
+  "rolling_metrics_summary": {
+    "latest_7day_ma_revenue": 42622.45,
+    "latest_30day_ma_revenue": 43806.08,
+    "max_daily_revenue": 50289.19,
+    "min_daily_revenue": 16967.26
+  },
+  "resampled_metrics": {
+    "weekly_periods_count": 3,
+    "avg_weekly_revenue": 219030.4,
+    "latest_wow_change_pct": -64.63,
+    "monthly_periods_count": 1,
+    "avg_monthly_revenue": 657091.2,
+    "latest_mom_change_pct": 0.0
+  },
+  "business_takeaways": [
+    "Rolling averages successfully smooth daily operational volatility to highlight underlying trajectory.",
+    "Period-over-period percentage changes isolate organic growth from short-term daily spikes.",
+    "Cumulative totals track overall business milestone targets continuously over time."
+  ]
+}
