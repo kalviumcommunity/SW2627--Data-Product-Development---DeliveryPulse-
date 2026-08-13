@@ -1,0 +1,118 @@
+{
+  "funnel_summary": {
+    "initial_placed_orders": 10000,
+    "final_delivered_orders": 9216,
+    "overall_funnel_conversion_pct": 92.16,
+    "total_orders_lost": 784
+  },
+  "highest_friction_hotspot": {
+    "stage_transition": "3. Picked Up",
+    "dropoff_rate_pct": 2.77,
+    "orders_lost": 271
+  },
+  "stage_metrics_detail": [
+    {
+      "funnel_stage": "1. Order Placed",
+      "stage_volume": 10000,
+      "overall_conversion_pct": 100.0,
+      "stage_conversion_pct": 100.0,
+      "dropoff_count": 0,
+      "dropoff_rate_pct": 0.0
+    },
+    {
+      "funnel_stage": "2. Order Confirmed",
+      "stage_volume": 9794,
+      "overall_conversion_pct": 97.94,
+      "stage_conversion_pct": 97.94,
+      "dropoff_count": 206,
+      "dropoff_rate_pct": 2.06
+    },
+    {
+      "funnel_stage": "3. Picked Up",
+      "stage_volume": 9523,
+      "overall_conversion_pct": 95.23,
+      "stage_conversion_pct": 97.23,
+      "dropoff_count": 271,
+      "dropoff_rate_pct": 2.77
+    },
+    {
+      "funnel_stage": "4. Out for Delivery",
+      "stage_volume": 9366,
+      "overall_conversion_pct": 93.66,
+      "stage_conversion_pct": 98.35,
+      "dropoff_count": 157,
+      "dropoff_rate_pct": 1.65
+    },
+    {
+      "funnel_stage": "5. Delivered",
+      "stage_volume": 9216,
+      "overall_conversion_pct": 92.16,
+      "stage_conversion_pct": 98.4,
+      "dropoff_count": 150,
+      "dropoff_rate_pct": 1.6
+    }
+  ],
+  "segment_metrics_detail": [
+    {
+      "segment_type": "Peak Hour",
+      "segment_value": "Peak (Yes)",
+      "orders_placed": 2111,
+      "orders_delivered": 1869,
+      "overall_conversion_pct": 88.54,
+      "total_dropoffs": 242
+    },
+    {
+      "segment_type": "Peak Hour",
+      "segment_value": "Non-Peak (No)",
+      "orders_placed": 7889,
+      "orders_delivered": 7347,
+      "overall_conversion_pct": 93.13,
+      "total_dropoffs": 542
+    },
+    {
+      "segment_type": "Zone",
+      "segment_value": "Central",
+      "orders_placed": 1984,
+      "orders_delivered": 1838,
+      "overall_conversion_pct": 92.64,
+      "total_dropoffs": 146
+    },
+    {
+      "segment_type": "Zone",
+      "segment_value": "East",
+      "orders_placed": 2049,
+      "orders_delivered": 1894,
+      "overall_conversion_pct": 92.44,
+      "total_dropoffs": 155
+    },
+    {
+      "segment_type": "Zone",
+      "segment_value": "North",
+      "orders_placed": 1897,
+      "orders_delivered": 1749,
+      "overall_conversion_pct": 92.2,
+      "total_dropoffs": 148
+    },
+    {
+      "segment_type": "Zone",
+      "segment_value": "South",
+      "orders_placed": 2051,
+      "orders_delivered": 1881,
+      "overall_conversion_pct": 91.71,
+      "total_dropoffs": 170
+    },
+    {
+      "segment_type": "Zone",
+      "segment_value": "West",
+      "orders_placed": 2019,
+      "orders_delivered": 1854,
+      "overall_conversion_pct": 91.83,
+      "total_dropoffs": 165
+    }
+  ],
+  "actionable_recommendations": [
+    "Optimize restaurant confirmation SLA during peak hours to curb stage 2 drop-offs.",
+    "Improve rider dispatch algorithm and prep notifications to reduce rider unassignment at pickup stage.",
+    "Implement automated customer address verification before order placement to avoid final delivery failures."
+  ]
+}
