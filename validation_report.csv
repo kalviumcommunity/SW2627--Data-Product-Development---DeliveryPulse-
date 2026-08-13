@@ -1,0 +1,4 @@
+Metric,SQL,Python,Difference,Pct_Difference,Tolerance,Status,Timestamp
+Active Users,47.0,47.0,0.0,0.0,0.0,PASS,2026-08-13 14:28:22
+AOV,113.82,113.82,0.0,0.0,0.1,PASS,2026-08-13 14:28:22
+Churn,8.0,8.0,0.0,0.0,0.0,PASS,2026-08-13 14:28:22
