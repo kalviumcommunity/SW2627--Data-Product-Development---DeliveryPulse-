@@ -1,0 +1,6 @@
+funnel_stage,stage_volume,overall_conversion_pct,stage_conversion_pct,dropoff_count,dropoff_rate_pct
+1. Order Placed,10000,100.0,100.0,0,0.0
+2. Order Confirmed,9794,97.94,97.94,206,2.06
+3. Picked Up,9523,95.23,97.23,271,2.77
+4. Out for Delivery,9366,93.66,98.35,157,1.65
+5. Delivered,9216,92.16,98.4,150,1.6

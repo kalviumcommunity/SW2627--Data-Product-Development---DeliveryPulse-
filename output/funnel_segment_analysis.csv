@@ -1,0 +1,8 @@
+segment_type,segment_value,orders_placed,orders_delivered,overall_conversion_pct,total_dropoffs
+Peak Hour,Peak (Yes),2111,1869,88.54,242
+Peak Hour,Non-Peak (No),7889,7347,93.13,542
+Zone,Central,1984,1838,92.64,146
+Zone,East,2049,1894,92.44,155
+Zone,North,1897,1749,92.2,148
+Zone,South,2051,1881,91.71,170
+Zone,West,2019,1854,91.83,165

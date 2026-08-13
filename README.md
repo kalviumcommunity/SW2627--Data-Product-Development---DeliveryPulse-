@@ -354,3 +354,36 @@ The dashboard consists of:
 ## ⭐ DeliveryPulse
 
 **"Monitor. Analyze. Predict. Improve."**
+
+
+## Development Environment & Workspace Setup
+# Customer Segmentation
+
+Segments customers using K-Means clustering.
+
+## Setup
+
+Create and activate a virtual environment. On Windows, use a short path to avoid long-path failures with Jupyter packages:
+
+python -m venv C:\venvs\deliverypulse
+C:\venvs\deliverypulse\Scripts\Activate.ps1
+
+Install the project dependencies and copy the sample environment file:
+
+pip install -r requirements.txt
+copy .env.example .env
+
+If you prefer to keep the environment inside the project folder, enable Windows long path support first.
+
+## Run
+
+python scripts/clean_data.py
+
+python scripts/train_model.py
+
+python scripts/generate_report.py
+
+streamlit run dashboard/app.py
+
+jupyter notebook
+
