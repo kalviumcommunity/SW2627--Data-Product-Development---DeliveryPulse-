@@ -49,6 +49,8 @@ output/*.csv
 !output/funnel_stage_metrics.csv
 !output/funnel_segment_analysis.csv
 !output/funnel_analysis_report.json
+!output/anomalies_log.csv
+!output/anomaly_detection.png
 output/*.pdf
 
 build/

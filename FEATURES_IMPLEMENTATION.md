@@ -457,13 +457,13 @@ if 'filter_state' not in st.session_state:
 - Correlation with distance
 
 ### ✅ 2.36 Anomaly Detection & Risk Identification
-**Location:** `src/data_validation.py` - `detect_anomalies()`
+**Location:** `scripts/anomaly_detection_pipeline.py`
 **Implementation:**
-- Z-score anomaly detection (threshold=3.0)
-- Statistical outlier flagging
-- Severity assignment (HIGH/MEDIUM/LOW)
-- Risk percentage calculation
-- Anomaly reporting
+- **Threshold-Based Checks**: Automated check for 3+ business metrics (daily revenue, transaction count, signup rate) flagging BELOW_MIN and ABOVE_MAX deviations.
+- **Statistical Z-Score Anomaly Detection**: Statistical detection ($Z > 2.0$) applied to a 30-day lookback window on daily revenue.
+- **Severity Classification**: Deviation classification into `CRITICAL` ($Z > 3$), `HIGH` ($Z > 2$), `MEDIUM` ($Z > 1.5$), and `LOW` alerts, filtering to alert only on HIGH/CRITICAL issues.
+- **Audit Trail Logging**: Stores anomalies historically in `output/anomalies_log.csv` with timestamps, metrics, values, expected ranges, Z-scores, severity, and status (`OPEN`/`INVESTIGATED`/`RESOLVED`).
+- **Data Visualization**: Saves a premium visualization (`output/anomaly_detection.png`) showing daily revenue, 7-day rolling average, expected range ($\pm 2\sigma$ shaded blue), and flagged anomalies highlighted with red `X` markers.
 
 ---
 
