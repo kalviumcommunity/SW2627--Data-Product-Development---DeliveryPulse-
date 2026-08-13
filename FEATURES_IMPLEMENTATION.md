@@ -425,11 +425,14 @@ if 'filter_state' not in st.session_state:
 - Business-facing strategy recommendations for each segment (`output/segment_summary_report.json`)
 
 ### ✅ 2.33 Funnel Analysis & Drop-Off Detection
-**Location:** Can be added to dashboard
-**Implementation Pattern:**
-- Define stages: Order Placed → Picked Up → Delivered
-- Calculate conversion rates
-- Identify drop-off points
+**Location:** `scripts/funnel_analysis.py`, `dashboard/app.py`
+**Implementation:**
+- 5-stage lifecycle modeling (`Order Placed` → `Order Confirmed` → `Picked Up` → `Out for Delivery` → `Delivered`)
+- Overall conversion rate & stage-to-stage conversion calculations (`overall_conversion_pct`, `stage_conversion_pct`)
+- Drop-off count & drop-off rate tracking (`dropoff_count`, `dropoff_rate_pct`)
+- Segment breakdown analysis comparing Peak vs Non-Peak hours and geographic Zones
+- Funnel visualizations (`output/funnel_analysis_chart.png`, `output/funnel_dropoff_breakdown.png`)
+- Data CSVs & JSON report (`output/funnel_stage_metrics.csv`, `output/funnel_segment_analysis.csv`, `output/funnel_analysis_report.json`)
 
 ### ✅ 2.34 KPI Definition & Business Metric Design
 **Location:** `config/settings.py` - `KPI_THRESHOLDS`
