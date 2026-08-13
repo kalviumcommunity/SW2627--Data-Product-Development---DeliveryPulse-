@@ -145,11 +145,64 @@ def data_explorer():
 def main():
     st.set_page_config(page_title="Analytics Dashboard", layout="wide")
 
+    # --- Session state initialisation ---
+    # "selected_segment" - stores the user's segment choice from Step 1
+    # so it survives reruns when the user interacts with other widgets.
+    if "selected_segment" not in st.session_state:
+        st.session_state["selected_segment"] = "All"
+
+    # "workflow_step" - tracks which step the user has completed.
+    # Prevents Step 2 from displaying before Step 1 is confirmed.
+    if "workflow_step" not in st.session_state:
+        st.session_state["workflow_step"] = 1
+
+    # "analysis_result" - caches the computation from Step 2 so
+    # it does not recompute when unrelated widgets are changed.
+    if "analysis_result" not in st.session_state:
+        st.session_state["analysis_result"] = None
+
     st.sidebar.title("Navigation")
+    # Sidebar reset for workflow
+    if st.sidebar.button("Reset Workflow"):
+        for key in ["selected_segment", "workflow_step", "analysis_result"]:
+            if key in st.session_state:
+                del st.session_state[key]
+        st.experimental_rerun()
     page = st.sidebar.radio("Go to", ["Overview", "Trends", "Data Explorer"]) 
 
     if page == "Overview":
         overview()
+        # --- Multi-step workflow example (persists in session_state) ---
+        st.header("Workflow")
+
+        # Step 1: select segment and confirm
+        st.subheader("Step 1: Select Segment")
+        segment = st.selectbox("Segment", ["All", "Enterprise", "Mid-Market", "SMB"], index=["All", "Enterprise", "Mid-Market", "SMB"].index(st.session_state.get("selected_segment", "All")))
+        if st.button("Confirm Segment"):
+            st.session_state["selected_segment"] = segment
+            st.session_state["workflow_step"] = 2
+
+        # Step 2: depends on Step 1 selection
+        if st.session_state.get("workflow_step", 1) >= 2:
+            st.subheader("Step 2: Analysis")
+            chosen = st.session_state.get("selected_segment", "All")
+            st.write(f"Analysing: {chosen}")
+            # Example computation cached in session_state
+            if st.session_state.get("analysis_result") is None:
+                # simple placeholder analysis; if uploaded_df exists use it
+                df = st.session_state.get("uploaded_df")
+                if df is not None and not df.empty:
+                    # compute a simple numeric summary for the segment
+                    numeric = df.select_dtypes(include="number")
+                    if not numeric.empty:
+                        res = numeric.mean(numeric_only=True).to_dict()
+                    else:
+                        res = {"note": "no numeric columns"}
+                else:
+                    res = {"note": "no dataset uploaded"}
+                st.session_state["analysis_result"] = res
+
+            st.write(st.session_state.get("analysis_result"))
     elif page == "Trends":
         trends()
     elif page == "Data Explorer":
