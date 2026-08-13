@@ -435,13 +435,13 @@ if 'filter_state' not in st.session_state:
 - Data CSVs & JSON report (`output/funnel_stage_metrics.csv`, `output/funnel_segment_analysis.csv`, `output/funnel_analysis_report.json`)
 
 ### ✅ 2.34 KPI Definition & Business Metric Design
-**Location:** `config/settings.py` - `KPI_THRESHOLDS`
+**Location:** `kpis/` directory (`kpi_reference.md`, `kpi_validation_targets.json`, `kpi_functions.py`)
 **Implementation:**
-- SLA Compliance Target: 95%
-- Warning threshold: 90%
-- Critical threshold: 85%
-- Clear formulas and target ranges
-- Update frequency defined
+- Formalized 5 core KPIs: MAU, ARPU, Customer Churn Rate, Payment Success Rate, and CAC.
+- Defined explicit formulas, target ranges, owners, and update frequencies in `kpi_reference.md` as a single source of truth.
+- Created reusable Python computation functions (`calculate_mau`, `calculate_arpu`, etc.) in `kpi_functions.py` accepting standard DataFrames.
+- Implemented programmatic validation against target thresholds stored in `kpi_validation_targets.json`, flagging alerts for off-target metrics.
+- Built hierarchical KPI decomposition to drill down metrics by customer segment (`Enterprise`, `SMB`, `Startup`) and product tiers.
 
 ---
 

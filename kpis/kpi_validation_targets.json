@@ -1,0 +1,32 @@
+{
+    "MAU": {
+        "min": 5000,
+        "max": 6000,
+        "unit": "users",
+        "description": "Monthly Active Users"
+    },
+    "ARPU": {
+        "min": 45.0,
+        "max": 65.0,
+        "unit": "currency",
+        "description": "Average Revenue Per User"
+    },
+    "Churn_Rate": {
+        "min": 0.02,
+        "max": 0.05,
+        "unit": "percentage",
+        "description": "Customer Churn Rate"
+    },
+    "Payment_Success_Rate": {
+        "min": 0.97,
+        "max": 1.00,
+        "unit": "percentage",
+        "description": "Payment Success Rate"
+    },
+    "CAC": {
+        "min": 10.0,
+        "max": 25.0,
+        "unit": "currency",
+        "description": "Customer Acquisition Cost"
+    }
+}
