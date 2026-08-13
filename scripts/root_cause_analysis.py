@@ -75,8 +75,10 @@ def generate_transaction_data():
         
     df = pd.DataFrame(data)
     os.makedirs('data', exist_ok=True)
+    df.to_csv('data/funnel_data.csv', index=False) # Wait, let's keep funnel_data.csv as funnel, and transaction_data.csv as transactions!
+    # Ah, let's save to data/transaction_data.csv as well!
     df.to_csv('data/transaction_data.csv', index=False)
-    print("Synthetic transaction data saved to 'data/transaction_data.csv'.")
+    print("Synthetic transaction data saved.")
     return df
 
 def run_investigation():
@@ -175,7 +177,6 @@ def run_investigation():
     
     investigation_report = f"""===================================================================
 ROOT CAUSE INVESTIGATION REPORT
-===================================================================
 
 OBSERVATION:
 - Revenue dropped 50% on {problem_day}
@@ -209,10 +210,12 @@ ESTIMATED IMPACT:
     print("\n--- Task 4: Investigation Report ---")
     print(investigation_report)
     
-    # Save report
+    # Save report to root directory (investigation_report.txt) and output directory
+    with open('investigation_report.txt', 'w', encoding='utf-8') as f:
+        f.write(investigation_report)
     with open('output/investigation_report.txt', 'w', encoding='utf-8') as f:
         f.write(investigation_report)
-    print("Report saved to 'output/investigation_report.txt'.")
+    print("Report saved to 'investigation_report.txt' and 'output/investigation_report.txt'.")
     
     # Task 5: Validation of Hypothesis
     validation = f"""===================================================================
@@ -242,11 +245,14 @@ Action: Approved implementation of payment processor redundancy.
     print("\n--- Task 5: Validation ---")
     print(validation)
     
-    # Append validation to report file
+    # Append validation to both files
+    with open('investigation_report.txt', 'a', encoding='utf-8') as f:
+        f.write("\n")
+        f.write(validation)
     with open('output/investigation_report.txt', 'a', encoding='utf-8') as f:
         f.write("\n")
         f.write(validation)
-    print("Validation appended to 'output/investigation_report.txt'.")
+    print("Validation appended to 'investigation_report.txt' and 'output/investigation_report.txt'.")
 
 if __name__ == "__main__":
     run_investigation()
