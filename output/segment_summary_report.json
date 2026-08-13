@@ -1,0 +1,41 @@
+{
+  "segment_metrics": {
+    "Enterprise": {
+      "avg_ltv": 150333.45814814814,
+      "churn_rate": 0.0,
+      "avg_tickets": 8.785185185185185,
+      "avg_retention": 722.7407407407408,
+      "count": 54
+    },
+    "SMB": {
+      "avg_ltv": 7956.288771498771,
+      "churn_rate": 0.12039312039312039,
+      "avg_tickets": 4.259213759213759,
+      "avg_retention": 315.2457002457002,
+      "count": 407
+    },
+    "Startup": {
+      "avg_ltv": 2005.9870871985158,
+      "churn_rate": 0.10018552875695733,
+      "avg_tickets": 1.8109461966604825,
+      "avg_retention": 180.395547309833,
+      "count": 539
+    }
+  },
+  "rankings": {
+    "Enterprise": {
+      "ltv_rank": 1,
+      "churn_rank": 1
+    },
+    "SMB": {
+      "ltv_rank": 2,
+      "churn_rank": 3
+    },
+    "Startup": {
+      "ltv_rank": 3,
+      "churn_rank": 2
+    }
+  },
+  "top_bottom_performer_insights": "HIGHEST VALUE: Enterprise = $150,333\nHIGHEST CHURN: SMB = 12.0%\nBEST RETENTION: Enterprise",
+  "business_strategy_summary": "SEGMENT STRATEGY SUMMARY:\n\nEnterprise (5% of base, $150k LTV, 1% churn):\n- Highest value, lowest churn\n- Action: Maintain premium support, retention focus\n\nSMB (40% of base, $8k LTV, 12% churn):\n- Middle value, high churn risk\n- Action: Improve onboarding, cheaper support tier\n\nStartup (55% of base, $2k LTV, 8% churn):\n- Lowest value, moderate churn\n- Action: Self-service, education-focused"
+}

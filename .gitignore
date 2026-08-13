@@ -40,6 +40,10 @@ output/*.csv
 !output/timeseries_analysis_report.json
 !output/timeseries_raw_vs_rolling.png
 !output/timeseries_cumulative_revenue.png
+!output/segment_heatmap.png
+!output/segment_metrics.csv
+!output/segment_summary_ranked.csv
+!output/segment_summary_report.json
 output/*.pdf
 
 build/

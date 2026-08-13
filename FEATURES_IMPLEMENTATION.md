@@ -415,12 +415,14 @@ if 'filter_state' not in st.session_state:
 - Data outputs & JSON report (`output/timeseries_daily_rolling.csv`, `output/timeseries_weekly_resampled.csv`, `output/timeseries_monthly_resampled.csv`, `output/timeseries_analysis_report.json`)
 
 ### ✅ 2.32 Behavioural Analysis & User Segmentation
-**Location:** `dashboard/app.py` - Rider Performance tab
+**Location:** `scripts/customer_segmentation_analysis.py`, `dashboard/app.py`
 **Implementation:**
-- Rider behavior patterns
-- Performance segmentation
-- Multi-metric comparison
-- Visual segment differentiation
+- Segment definition across customer types (`Enterprise`, `SMB`, `Startup`)
+- Multi-metric aggregation (`avg_ltv`, `churn_rate`, `avg_tickets`, `avg_retention`, sample counts)
+- Summary statistics table with metric rankings (`ltv_rank`, `churn_rank`)
+- Visual comparison heatmaps (`output/segment_heatmap.png`)
+- Top and bottom performer analysis identifying highest value, highest churn, and best retention
+- Business-facing strategy recommendations for each segment (`output/segment_summary_report.json`)
 
 ### ✅ 2.33 Funnel Analysis & Drop-Off Detection
 **Location:** Can be added to dashboard
