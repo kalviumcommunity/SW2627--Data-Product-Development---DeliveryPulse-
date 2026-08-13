@@ -1,6 +1,27 @@
 import streamlit as st
 import pandas as pd
 import io
+import plotly.express as px
+
+
+@st.cache_data
+def load_data(file_bytes: bytes, file_name: str) -> pd.DataFrame:
+    """Load CSV or JSON from raw bytes and cache the result.
+
+    Args:
+        file_bytes: Raw file bytes from uploader.
+        file_name: Original filename to infer format.
+
+    Returns:
+        DataFrame with loaded data.
+    """
+    bio = io.BytesIO(file_bytes)
+    name = file_name.lower()
+    if name.endswith('.csv'):
+        return pd.read_csv(bio)
+    if name.endswith('.json'):
+        return pd.read_json(bio)
+    raise ValueError('Unsupported file type')
 
 
 def overview():
@@ -172,6 +193,101 @@ def main():
 
     if page == "Overview":
         overview()
+        # Operational analytics (reactive KPIs and charts) when a dataset is uploaded
+        if 'uploaded_df' in st.session_state and st.session_state['uploaded_df'] is not None:
+            df = st.session_state['uploaded_df']
+            st.header("Operational KPIs")
+
+            # Column auto-detection with safe fallbacks
+            cols = df.columns.tolist()
+            lower = [c.lower() for c in cols]
+
+            def guess(keywords, default=None):
+                for k in keywords:
+                    for i, name in enumerate(lower):
+                        if k in name:
+                            return cols[i]
+                return default
+
+            revenue_col = st.selectbox('Revenue column', options=[None] + cols, index=cols.index(guess(['revenue', 'amount', 'order_amount', 'total'], cols[0])) if cols else 0)
+            date_col = st.selectbox('Date column', options=[None] + cols, index=cols.index(guess(['date', 'order_date', 'created_at', 'timestamp'], cols[0])) if cols else 0)
+            customer_col = st.selectbox('Customer ID column', options=[None] + cols, index=cols.index(guess(['customer_id', 'customer', 'cust_id', 'user_id'], cols[0])) if cols else 0)
+            segment_col = st.selectbox('Segment column (optional)', options=[None] + cols, index=0)
+
+            # Prepare filtered DataFrame
+            filtered = df.copy()
+
+            # Parse date column if present
+            if date_col:
+                try:
+                    filtered[date_col] = pd.to_datetime(filtered[date_col], errors='coerce')
+                    min_date = filtered[date_col].min().date()
+                    max_date = filtered[date_col].max().date()
+                    start_date, end_date = st.date_input('Date range', value=(min_date, max_date))
+                    if start_date and end_date:
+                        filtered = filtered[(filtered[date_col] >= pd.to_datetime(start_date)) & (filtered[date_col] <= pd.to_datetime(end_date))]
+                except Exception:
+                    st.warning('Could not parse date column; skipping date filter.')
+
+            # Segment filter
+            if segment_col:
+                unique_segs = filtered[segment_col].dropna().unique().tolist()
+                sel = st.multiselect('Segments', options=unique_segs, default=unique_segs)
+                if sel:
+                    filtered = filtered[filtered[segment_col].isin(sel)]
+
+            # Handle empty results
+            if filtered.shape[0] == 0:
+                st.warning('No data matches current filters. Broaden your selection.')
+                st.stop()
+
+            # Compute reactive KPIs
+            # All KPIs computed from filtered DataFrame; if a column is missing, show N/A
+            def safe_sum(col):
+                return filtered[col].sum() if col and col in filtered.columns and pd.api.types.is_numeric_dtype(filtered[col]) else float('nan')
+
+            def safe_mean(col):
+                return filtered[col].mean() if col and col in filtered.columns and pd.api.types.is_numeric_dtype(filtered[col]) else float('nan')
+
+            total_revenue = safe_sum(revenue_col)
+            avg_order = safe_mean(revenue_col)
+            row_count = len(filtered)
+            unique_customers = filtered[customer_col].nunique() if customer_col and customer_col in filtered.columns else float('nan')
+            null_pct = (filtered.isnull().sum().sum() / (filtered.shape[0] * filtered.shape[1]) * 100)
+
+            c1, c2, c3, c4, c5 = st.columns(5)
+            with c1:
+                st.metric('Revenue', f"${total_revenue:,.0f}" if pd.notna(total_revenue) else 'n/a')
+            with c2:
+                st.metric('Avg Order', f"${avg_order:,.2f}" if pd.notna(avg_order) else 'n/a')
+            with c3:
+                st.metric('Records', f"{row_count:,}")
+            with c4:
+                st.metric('Customers', f"{int(unique_customers):,}" if pd.notna(unique_customers) else 'n/a')
+            with c5:
+                st.metric('Data Quality', f"{100 - null_pct:.1f}%")
+
+            st.divider()
+
+            # Charts: line, bar, histogram
+            if date_col and revenue_col and revenue_col in filtered.columns and pd.api.types.is_numeric_dtype(filtered[revenue_col]):
+                st.subheader('Revenue Over Time')
+                trend = filtered.groupby(pd.Grouper(key=date_col, freq='D'))[revenue_col].sum().reset_index()
+                trend = trend.set_index(date_col)
+                st.line_chart(trend)
+
+            if segment_col and revenue_col and segment_col in filtered.columns and revenue_col in filtered.columns:
+                st.subheader('Revenue by Segment')
+                seg = filtered.groupby(segment_col)[revenue_col].sum().reset_index()
+                seg = seg.set_index(segment_col)
+                st.bar_chart(seg)
+
+            if revenue_col and revenue_col in filtered.columns and pd.api.types.is_numeric_dtype(filtered[revenue_col]):
+                st.subheader('Revenue Distribution')
+                fig = px.histogram(filtered, x=revenue_col, nbins=30)
+                st.plotly_chart(fig, use_container_width=True)
+
+            st.divider()
         # --- Multi-step workflow example (persists in session_state) ---
         st.header("Workflow")
 
