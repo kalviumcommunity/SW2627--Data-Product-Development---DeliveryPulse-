@@ -1,14 +1,27 @@
+# Virtual Environments
 venv/
 .venv/
+env/
+ENV/
 
+# Environment Variables & Secrets
 .env
+*.env
 
+# Python Cache & Bytecode
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
 
+# Jupyter Notebook Checkpoints
 .ipynb_checkpoints/
 
+# Operating System & IDE Files
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
 
 output/*.csv
 !output/dtype_conversion_report.csv
@@ -34,8 +47,33 @@ output/*.csv
 !output/distribution_segment_comparison.png
 !output/distribution_customer_spend.png
 !output/distribution_customer_segment_comparison.png
+!output/timeseries_daily_rolling.csv
+!output/timeseries_weekly_resampled.csv
+!output/timeseries_monthly_resampled.csv
+!output/timeseries_analysis_report.json
+!output/timeseries_raw_vs_rolling.png
+!output/timeseries_cumulative_revenue.png
+!output/segment_heatmap.png
+!output/segment_metrics.csv
+!output/segment_summary_ranked.csv
+!output/segment_summary_report.json
+!output/funnel_analysis_chart.png
+!output/funnel_dropoff_breakdown.png
+!output/funnel_stage_metrics.csv
+!output/funnel_segment_analysis.csv
+!output/funnel_analysis_report.json
+!output/anomalies_log.csv
+!output/anomaly_detection.png
 output/*.pdf
 
 build/
 dist/
 *.egg-info/
+analytics.db
+# Build & Package Output
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log

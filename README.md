@@ -147,3 +147,37 @@ ALERT_THRESHOLDS = {
 - **Refund Metrics Excluded**: Total revenue aggregates do not currently deduct customer refunds.
 - **Static Threshold limits**: Alert rules in `alert_config.py` are static and do not adjust dynamically for seasonal variations or promotional cycles.
 - **SMTP Credentials Dependency**: Automated email report delivery features require valid credentials set inside the local environment variables. If missing, email deliveries are gracefully bypassed.
+**"Monitor. Analyze. Predict. Improve."**
+
+
+## Development Environment & Workspace Setup
+# Customer Segmentation
+
+Segments customers using K-Means clustering.
+
+## Setup
+
+Create and activate a virtual environment. On Windows, use a short path to avoid long-path failures with Jupyter packages:
+
+python -m venv C:\venvs\deliverypulse
+C:\venvs\deliverypulse\Scripts\Activate.ps1
+
+Install the project dependencies and copy the sample environment file:
+
+pip install -r requirements.txt
+copy .env.example .env
+
+If you prefer to keep the environment inside the project folder, enable Windows long path support first.
+
+## Run
+
+python scripts/clean_data.py
+
+python scripts/train_model.py
+
+python scripts/generate_report.py
+
+streamlit run dashboard/app.py
+
+jupyter notebook
+

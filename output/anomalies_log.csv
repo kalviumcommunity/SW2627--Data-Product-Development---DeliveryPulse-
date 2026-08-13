@@ -1,0 +1,2 @@
+timestamp,anomaly_date,metric,value,expected_range,z_score,severity,status
+2026-08-13 13:39:20.999029,2026-07-21,daily_revenue,2000.0,5990 - 12899,4.310349771508841,CRITICAL,OPEN
